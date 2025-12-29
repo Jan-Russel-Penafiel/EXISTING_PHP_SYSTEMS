@@ -1,0 +1,1 @@
+$stmt = $conn->prepare("INSERT INTO users (username, email, password, user_type, status) VALUES (?, ?, ?, ?, 'active')"); 

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>peñafiel_sales_ordering DBMS</title>
+    <style>
+        /* Add your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        h1 {
+            text-align: center;
+        }
+        .center {
+            text-align: center;
+        }
+        .btn {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Welcome to DBMS</h1>
+<div class="center">
+    <a href="insert_customer.php" class="btn">Insert Data</a>
+    <a href="delete_customer.php" class="btn">Delete Data</a>
+    <a href="edit_customer.php" class="btn">Edit Data</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php
+        include("database_connection.php");
+        $query = "SELECT * FROM Customer";
+        $result = mysqli_query($conn, $query);
+        if (mysqli_num_rows($result) > 0) {
+            while($row = mysqli_fetch_assoc($result)) {
+                echo "<tr>";
+                echo "<td>".$row['id']."</td>";
+                echo "<td>".$row['name']."</td>";
+                echo "<td>".$row['email']."</td>";
+                echo "<td>".$row['phone']."</td>";
+                echo "<td>".$row['address']."</td>";
+                echo "<td>".$row['status']."</td>";
+                
+            }
+        } else {
+            echo "<tr><td colspan='10'>No records found</td></tr>";
+        }
+        mysqli_close($conn);
+        ?>
+    </tbody>
+</table>
+
+</body>
+</html>
+
+<script>
+    function insertData(id) {
+        window.location.href = 'insert_customer.php?id=' + id;
+    }
+
+    function deleteData(id) {
+        window.location.href = 'delete_customer.php?id=' + id;
+    }
+
+    function editData(id) {
+        window.location.href = 'edit_customer.php?id=' + id;
+    }
+
+    function updateData(id) {
+        window.location.href = 'update_customer.php?id=' + id;
+    }
+</script>

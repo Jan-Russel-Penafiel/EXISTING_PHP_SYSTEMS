@@ -1,0 +1,206 @@
+:root {
+  --sari-sari-primary: #FF6B35; /* Warm orange */
+  --sari-sari-secondary: #4CAF50; /* Green */
+  --sari-sari-accent: #FFD700; /* Gold */
+  --sari-sari-background: #FFF9E6; /* Light warm background */
+  --sari-sari-text: #333333; /* Dark gray for text */
+  --sari-sari-card-bg: #FFFFFF; /* White for card backgrounds */
+}
+
+body {
+  background-color: var(--sari-sari-background);
+  color: var(--sari-sari-text);
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.8;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  background-color: var(--sari-sari-primary) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.navbar-light .navbar-brand {
+  color: white !important;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  color: white !important;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+  color: var(--sari-sari-accent) !important;
+  text-decoration: underline;
+}
+
+.btn-primary {
+  background-color: var(--sari-sari-secondary);
+  border-color: var(--sari-sari-secondary);
+  transition: all 0.3s ease, transform 0.2s ease;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #45a049;
+  border-color: #45a049;
+  transform: scale(1.05);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background-color: var(--sari-sari-card-bg);
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  background-color: var(--sari-sari-primary);
+  color: white;
+  border-top-left-radius: 15px !important;
+  border-top-right-radius: 15px !important;
+  padding: 1.2rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.table {
+  background-color: var(--sari-sari-card-bg);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: var(--sari-sari-primary);
+  color: white;
+  border: none;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.05rem;
+}
+
+.sari-sari-header {
+  background: linear-gradient(
+      rgba(255, 107, 53, 0.85),
+      rgba(255, 107, 53, 0.85)
+    ),
+    url('/images/sari-sari-store-bg.jpg') no-repeat center center;
+  background-size: cover;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+  padding: 100px 20px;
+  margin-bottom: 50px;
+  border-radius: 0 0 60% 60% / 25px;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.sari-sari-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sari-sari-header p {
+  font-size: 1.4rem;
+  font-weight: 300;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quick-stats-card {
+  background-color: var(--sari-sari-accent);
+  color: var(--sari-sari-text);
+  padding: 1.5rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.quick-stats-card:hover {
+  transform: scale(1.03);
+}
+
+.quick-stats-card .card-title {
+  color: var(--sari-sari-primary);
+  font-weight: 700;
+}
+
+.activity-item {
+  border-left: 4px solid var(--sari-sari-secondary);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.activity-item::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background-color: var(--sari-sari-secondary);
+  border-radius: 50%;
+  position: absolute;
+  left: -6px;
+  top: 0.7rem;
+}
+
+.footer {
+  background-color: var(--sari-sari-primary);
+  color: white;
+  padding: 2.5rem 0;
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer a {
+  color: var(--sari-sari-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .sari-sari-header {
+    padding: 60px 20px;
+    border-radius: 0 0 30% 30% / 12px;
+  }
+
+  .sari-sari-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .sari-sari-header p {
+    font-size: 1rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

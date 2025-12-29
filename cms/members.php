@@ -1,0 +1,167 @@
+<?php
+session_start();
+require_once 'config/database.php';
+
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php");
+    exit();
+}
+
+// Fetch all members
+$stmt = $conn->query("SELECT * FROM members ORDER BY first_name, last_name");
+$members = $stmt->fetchAll();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members - Church Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #722F37;
+            --secondary-color: #B8860B;
+            --accent-color: #D4AF37;
+        }
+        
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('assets/images/church-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), #8B0000);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+            border: none;
+        }
+
+        .table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .table th {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            border: none;
+        }
+
+        .cross-decoration {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .cross-decoration::before {
+            content: '✟';
+            font-size: 2rem;
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .scripture-quote {
+            font-style: italic;
+            text-align: center;
+            color: #666;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            border-left: 3px solid var(--accent-color);
+            background: rgba(216, 175, 55, 0.1);
+        }
+
+        .btn-info, .btn-warning, .btn-danger {
+            padding: 0.5rem 1rem;
+            margin: 0.2rem;
+            border: none;
+        }
+
+        .btn-info { background: var(--secondary-color); }
+        .btn-warning { background: var(--accent-color); }
+        .btn-danger { background: #8B0000; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="dashboard.php" class="btn btn-secondary mb-3">
+            <i class="fas fa-home me-2"></i>Dashboard
+        </a>
+        
+        <div class="cross-decoration">
+            <h2>Church Members</h2>
+            <div class="scripture-quote">
+                "For just as each of us has one body with many members, these members do not all have the same function." - Romans 12:4
+            </div>
+        </div>
+
+        <a href="add_member.php" class="btn btn-primary mb-4">
+            <i class="fas fa-user-plus me-2"></i>Add New Member
+        </a>
+        
+        <?php if (isset($_SESSION['success'])): ?>
+            <div class="alert alert-success"><?php echo $_SESSION['success']; unset($_SESSION['success']); ?></div>
+        <?php endif; ?>
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user me-2"></i>Name</th>
+                    <th><i class="fas fa-birthday-cake me-2"></i>Date of Birth</th>
+                    <th><i class="fas fa-phone me-2"></i>Contact</th>
+                    <th><i class="fas fa-envelope me-2"></i>Email</th>
+                    <th><i class="fas fa-cogs me-2"></i>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($members as $member): ?>
+                    <tr>
+                        <td><?php echo htmlspecialchars($member['first_name'] . ' ' . $member['last_name']); ?></td>
+                        <td><?php echo htmlspecialchars($member['date_of_birth']); ?></td>
+                        <td><?php echo htmlspecialchars($member['contact_number']); ?></td>
+                        <td><?php echo htmlspecialchars($member['email']); ?></td>
+                        <td>
+                            <a href="view_member.php?id=<?php echo $member['id']; ?>" class="btn btn-info btn-sm">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="edit_member.php?id=<?php echo $member['id']; ?>" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="delete_member.php?id=<?php echo $member['id']; ?>" 
+                               class="btn btn-danger btn-sm" 
+                               onclick="return confirm('Are you sure you want to delete this member?');">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

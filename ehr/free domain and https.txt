@@ -1,0 +1,11 @@
+open cmd
+ngrok http --url=jolly-expert-lionfish.ngrok-free.app 8080
+https://jolly-expert-lionfish.ngrok-free.app/ehr/signup.html
+open cmd
+C:\ngrok
+
+then
+ngrok http http://localhost:8080
+
+client id = YOUR_GOOGLE_CLIENT_ID
+client secret = YOUR_GOOGLE_CLIENT_SECRET

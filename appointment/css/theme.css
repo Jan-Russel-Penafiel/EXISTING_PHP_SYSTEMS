@@ -1,0 +1,302 @@
+/* Variables */
+:root {
+  --primary-color: #3498db;
+  --primary-dark: #2980b9;
+  --secondary-color: #2c3e50;
+  --light-color: #ecf0f1;
+  --danger-color: #e74c3c;
+  --success-color: #2ecc71;
+  --font-family: 'Roboto', sans-serif;
+  --transition-speed: 0.3s;
+  --card-hover-bg: rgba(52, 152, 219, 0.1); /* Light shade of primary color */
+  --dark-bg: #2c3e50;
+  --dark-text: #ecf0f1;
+  --focus-shadow: 0 0 5px rgba(52, 152, 219, 0.4);
+}
+
+/* General Styles */
+body {
+  font-family: var(--font-family);
+  background-color: #f4f4f4;
+  color: var(--secondary-color);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+body.dark-mode .navbar {
+  background-color: var(--secondary-color);
+}
+
+body.dark-mode .card {
+  background-color: #34495e;
+}
+
+body.dark-mode .btn-primary {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+body.dark-mode .btn-danger {
+  background-color: darkred;
+  border-color: darkred;
+}
+
+body.dark-mode .footer {
+  background-color: #34495e;
+}
+
+/* Navbar Styles */
+.navbar {
+  background-color: var(--primary-color) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background-color var(--transition-speed);
+}
+
+.navbar-light .navbar-brand,
+.navbar-light .navbar-nav .nav-link {
+  color: white !important;
+  font-size: 18px;
+}
+
+.navbar-light .navbar-nav .nav-link {
+  transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.navbar-light .navbar-nav .nav-link:hover {
+  color: var(--light-color) !important;
+  text-decoration: underline;
+  transform: scale(1.1);
+}
+
+/* Floating Action Button */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  padding: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 24px;
+  transition: transform var(--transition-speed);
+}
+
+.fab:hover {
+  transform: scale(1.1);
+}
+
+/* Card Styles */
+.card {
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  background-color: white;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 20px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-size: 1.2rem;
+}
+
+.card-body {
+  padding: 15px;
+  font-size: 1rem;
+}
+
+/* Card Flip Animation */
+.card-flip {
+  perspective: 1000px;
+}
+
+.card-flip .card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card-flip:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-flip .card-front,
+.card-flip .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card-flip .card-back {
+  transform: rotateY(180deg);
+}
+
+/* Table Styles */
+.table {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background-color: var(--primary-color);
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  padding: 15px;
+}
+
+.table td {
+  text-align: center;
+  padding: 15px;
+  transition: background-color var(--transition-speed);
+}
+
+.table tr:hover {
+  background-color: var(--card-hover-bg);
+}
+
+.table td,
+.table th {
+  border: 1px solid #ddd;
+}
+
+/* Footer Styles */
+.footer {
+  background-color: var(--secondary-color);
+  color: white;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  text-align: center;
+  border-top: 2px solid #ddd;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+.footer a:hover {
+  color: var(--primary-color);
+}
+
+/* Form Styles */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 12px 15px;
+  width: 100%;
+  font-size: 16px;
+  margin-bottom: 10px;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: var(--focus-shadow);
+}
+
+/* Breadcrumb Navigation */
+.breadcrumb {
+  background-color: transparent;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.breadcrumb a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Modal and Pop-up Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: opacity var(--transition-speed);
+}
+
+.modal.active {
+  display: block;
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+  background-color: white;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 600px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Improvements */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .navbar {
+    padding: 10px;
+  }
+
+  .footer {
+    padding: 1rem 0;
+  }
+
+  .fab {
+    font-size: 30px;
+    padding: 20px;
+  }
+
+  .card {
+    margin-bottom: 20px;
+  }
+}

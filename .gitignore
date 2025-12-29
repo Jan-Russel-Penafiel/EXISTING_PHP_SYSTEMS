@@ -1,0 +1,46 @@
+# Configuration files with sensitive data
+config.php
+db_config.php
+database.php
+**/config.php
+**/db_config.php
+**/database.php
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Files containing credentials or API keys
+**/credentials.txt
+**/api_keys.txt
+**/*secret*.txt
+**/*password*.txt
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+error_log
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# Vendor directories (if using Composer)
+# Uncomment if you want to ignore vendor directories
+# vendor/
+# **/vendor/

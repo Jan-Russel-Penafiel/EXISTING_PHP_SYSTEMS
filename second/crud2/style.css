@@ -1,0 +1,55 @@
+/* style.css */
+
+/* Custom styles for the student management page */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar styles */
+.navbar {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Table styles */
+table {
+    background-color: #ffffff;
+}
+
+table thead {
+    background-color: #343a40;
+    color: white;
+}
+
+table td, table th {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table td button {
+    margin-right: 5px;
+}
+
+/* Footer styles */
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}
+/* Optional styles to customize the modal */
+.modal-content {
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}

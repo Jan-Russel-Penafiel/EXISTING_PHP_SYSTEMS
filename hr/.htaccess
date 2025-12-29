@@ -1,0 +1,22 @@
+# File upload limits
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value max_execution_time 300
+php_value max_input_time 300
+
+# Security headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+# Disable directory listing
+Options -Indexes
+
+# Protect uploaded files
+<FilesMatch "\.(pdf|doc|docx)$">
+    Order Deny,Allow
+    Deny from all
+    Allow from env=REDIRECT_STATUS
+</FilesMatch> 
